@@ -1,0 +1,82 @@
+/* notch tab hanging from the top edge */
+.nav-notch {
+  /* absolute, not fixed: it is part of the hero and scrolls away with the ticker it hangs from */
+  position: absolute; z-index: 50; top: calc(var(--frame) + 40px); left: 50%;
+  transform: translate(-50%, 0);
+  display: flex; align-items: center; gap: 36px;
+  padding: 12px 12px 12px 14px;
+  background: var(--ink); color: var(--paper);
+  border-radius: 0 0 36px 36px;
+  transition: transform .6s var(--spring);
+}
+.nav__links { display: flex; gap: 30px; }
+.nav__link { font: 500 17px/1 var(--text); color: var(--paper); position: relative; overflow: hidden; height: 1.2em; }
+.nav__link span { display: block; transition: transform .45s var(--out); }
+.nav__link span::after { content: attr(data-text); position: absolute; left: 0; top: 110%; color: var(--mustard); }
+.nav__link:hover span { transform: translateY(-110%); }
+.nav__cta {
+  white-space: nowrap;
+  height: 48px; padding: 0 22px; border-radius: 999px; background: var(--paper); color: var(--ink);
+  font: 700 16px/1 var(--text); transition: transform .4s var(--spring), background .2s;
+}
+.nav__cta { transition: transform var(--hover), background .3s; }
+.nav__cta:hover { transform: scale(1.12); background: var(--mustard); }
+.nav__cta:active { transform: scale(1.04); }
+.nav__cta--mustard { background: var(--mustard); }
+.nav__home { display: inline-flex; transition: transform .5s var(--spring); }
+.nav__home { transition: transform var(--hover); }
+.nav__home:hover { transform: scale(1.15); }
+
+/* floating pill after scroll */
+.nav-pill {
+  position: fixed; z-index: 50; top: 18px; left: 50%;
+  transform: translate(-50%, -160%);
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; background: var(--ink); color: var(--paper);
+  border-radius: 999px;
+  transition: transform .5s var(--out);
+}
+.nav-pill.is-shown { transform: translate(-50%, 0); transition: transform .7s var(--spring); }
+.nav-pill__menu { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px; border-radius: 999px; font: 500 16px/1 var(--text); color: var(--paper); transition: background .2s; }
+.nav-pill__menu:hover { background: rgba(255,255,255,.12); }
+.burger, .burger::before { display: block; width: 16px; height: 2.5px; border-radius: 2px; background: currentColor; position: relative; }
+.burger { transform: translateY(-3px); }
+.burger::before { content: ''; position: absolute; top: 6px; }
+
+/* full-screen menu: big tilted pills drop in */
+.menu {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.menu__close { position: absolute; top: 24px; right: 24px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--paper); font: 700 16px/1 var(--text); transition: transform .4s var(--spring); }
+.menu__close { transition: transform var(--hover); }
+.menu__close:hover { transform: scale(1.15); }
+.menu__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: min(1000px, 90vw); }
+.menu__pill { transform-origin: 30% 50%; }
+.menu__pill:nth-child(2) { margin-left: 4vw; }
+.menu__pill:nth-child(3) { margin-left: 1vw; }
+.menu__pill:nth-child(4) { margin-left: 7vw; }
+.menu__pill:nth-child(5) { margin-left: 3vw; }
+.menu__pill-in {
+  display: block; background: var(--c); color: var(--ink);
+  font: 900 clamp(56px, 8.5vw, 128px)/.94 var(--display); text-transform: uppercase;
+  padding: .1em .42em .04em; border-radius: 999px;
+  transition: transform .5s var(--spring);
+}
+.menu__pill-in { transition: transform var(--hover); }
+.menu__pill-in:hover { transform: rotate(4deg) scale(1.1); }
+.menu__face { position: absolute; right: 6vw; top: 14vh; width: min(240px, 22vw); background: var(--forest); border-radius: 50%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+.menu__face .face { width: 70% !important; }
+.menu__list { margin-right: 22vw; }
+
+@media (max-width: 760px) {
+  .nav__links { display: none; }
+  .nav__cta { height: 42px; padding: 0 16px; font-size: 15px; }
+  .nav-pill__menu { padding: 0 12px; }
+  .menu__face { display: none; }
+  .menu__list { margin-right: 0; }
+  .nav-notch { gap: 14px; }
+}
+@media (max-width: 1080px) { .nav__links { display: none; } .nav-notch { gap: 14px; } }

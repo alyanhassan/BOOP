@@ -1,0 +1,125 @@
+.hero { padding-top: var(--frame); }
+.hero__panel {
+  min-height: calc(100svh - var(--frame) * 2);
+  display: flex;
+  flex-direction: column;
+}
+.hero__stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+  padding: clamp(104px, 11vw, 150px) clamp(24px, 5vw, 72px) 0;
+  text-align: left;
+}
+.hero__copy {
+  position: relative;
+  z-index: 3;
+  max-width: 560px;
+}
+.hero__label {
+  margin-bottom: 16px;
+  color: var(--cocoa);
+}
+.hero__line { margin-top: 0; }
+.hero__cta {
+  display: flex;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.hero__note {
+  margin: 22px 0 0;
+  font: 400 15px/1.4 var(--text);
+  color: var(--cocoa);
+}
+.hero__wm {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 -0.04em -0.05em;
+  font-size: clamp(140px, 26vw, 460px);
+  line-height: 0.92;
+  font-weight: 900;
+}
+.hero__pack {
+  position: absolute;
+  right: clamp(90px, 13vw, 220px);
+  bottom: clamp(100px, 12vh, 180px);
+  width: clamp(160px, 17vw, 270px);
+  rotate: -8deg;
+  z-index: 2;
+}
+.hero__bowl {
+  position: absolute;
+  right: clamp(-70px, -4vw, -30px);
+  bottom: clamp(-90px, -7vh, -40px);
+  width: clamp(220px, 24vw, 390px);
+  z-index: 1;
+}
+.hero__bowl svg { animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hero__sticker {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  top: clamp(24px, 4vw, 56px);
+  right: clamp(24px, 5vw, 68px);
+  width: clamp(108px, 10vw, 148px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mustard);
+  color: var(--ink);
+  border: var(--rim) solid var(--ink);
+  box-shadow: var(--extrude-s);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 14px;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 0.92;
+  rotate: 12deg;
+  z-index: 3;
+  animation: sticker-wobble 4.5s var(--out) infinite;
+}
+@keyframes sticker-wobble {
+  0%, 78%, 100% { rotate: 12deg; }
+  84% { rotate: 4deg; }
+  90% { rotate: 17deg; }
+  95% { rotate: 9deg; }
+}
+
+@media (max-width: 900px) {
+  .hero__stage {
+    padding: 96px 24px 0;
+    gap: 28px;
+  }
+  .hero__sticker {
+    top: 18px;
+    right: 18px;
+    width: 92px;
+    font-size: 21px;
+  }
+  .hero__copy {
+    max-width: 100%;
+    padding-right: 84px;
+  }
+  .hero__pack {
+    width: 126px;
+    right: 86px;
+    bottom: 120px;
+  }
+  .hero__bowl {
+    width: 170px;
+    right: -46px;
+    bottom: 48px;
+  }
+  .hero__wm {
+    margin-top: 130px;
+    margin-left: -0.04em;
+  }
+}

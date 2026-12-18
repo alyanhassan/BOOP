@@ -1,0 +1,25 @@
+.nose__panel {
+  background: var(--forest); color: var(--paper);
+  border-radius: var(--r-l);
+  display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px;
+  padding: clamp(80px, 9vw, 140px) clamp(32px, 6vw, 110px);
+  overflow: hidden;
+}
+.nose__num { font-size: clamp(160px, 26vw, 420px); margin: 10px 0 0; color: var(--paper); }
+.nose__lead { max-width: 520px; margin-top: 24px; }
+.nose__art { display: grid; justify-items: center; gap: 18px; }
+.nose__disc {
+  width: min(480px, 100%); aspect-ratio: 1; border-radius: 50%;
+  background: var(--mustard); border: var(--rim-l) solid var(--ink); box-shadow: var(--extrude-l);
+  display: grid; place-items: center; position: relative;
+  transition: transform var(--hover);
+}
+.nose__art:hover .nose__disc { transform: scale(1.1); }
+.nose__face { position: relative; z-index: 1; animation: sniff 1.6s ease-in-out infinite; }
+@keyframes sniff { 0%, 100% { transform: translateY(0) } 30% { transform: translateY(-6px) scale(1.02) } 45% { transform: translateY(-2px) } 60% { transform: translateY(-7px) scale(1.02) } }
+.nose__art:hover .nose__face { animation: none; }
+.nose__scent { position: absolute; inset: 6%; width: 88%; height: 88%; }
+.nose__scent path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 40 200; opacity: .5; }
+.nose__hint { font: 700 13px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+@media (max-width: 860px) { .nose__panel { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .nose__num { font-size: min(40vw, 300px); } }

@@ -1,0 +1,21 @@
+.pack {
+  aspect-ratio: 7 / 10;
+  background: var(--pc);
+  border: var(--rim-l) solid var(--ink);
+  border-radius: 6% 6% 11% 11% / 4% 4% 8% 8%;
+  box-shadow: var(--extrude-l);
+  position: relative;
+  container-type: inline-size;
+  text-align: center;
+  color: var(--ink);
+}
+.pack__seal { position: absolute; left: 0; right: 0; top: 9%; height: 1.6cqw; background: var(--ink); }
+.pack__wm { font-size: 17cqw; margin-top: 19%; }
+.pack__name { font: 900 21cqw/.94 var(--display); text-transform: uppercase; margin: 6% 0 0; white-space: pre-line; }
+.pack__sub { position: absolute; left: 8%; bottom: 7%; margin: 0; font: 700 4.2cqw/1.3 var(--text); letter-spacing: .06em; text-transform: uppercase; text-align: left; }
+.pack__badge {
+  position: absolute; right: 7%; bottom: 6%;
+  width: 30%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--fc); border: var(--rim) solid var(--ink);
+  display: grid; place-items: center;
+}

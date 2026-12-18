@@ -1,0 +1,3 @@
+.bt { padding: clamp(24px, 4vw, 56px) 0; overflow: hidden; }
+.bt .tk { width: 110%; margin-left: -5%; }
+.bt__eyes { display: inline-flex; gap: .02em; margin-left: .1em; }

@@ -1,0 +1,12 @@
+.wm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wm__l { display: inline-block; line-height: .8; padding-top: .02em; }
+.wm__eyes { display: inline-flex; gap: .02em; }
+.wm__eye { flex: none; }

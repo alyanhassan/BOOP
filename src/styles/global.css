@@ -1,0 +1,87 @@
+/* BOOP — brand tokens */
+:root {
+  /* colour */
+  --oat: #F2E8D2;
+  --paper: #FBF7EC;
+  --ink: #1B1512;
+  --cocoa: #4A3329;
+  --forest: #1F5B3A;
+  --mustard: #F0B72A;
+  --peach: #FF9D86;
+  --chili: #C93A1D;
+  --sage: #A8C79B;
+
+  /* type */
+  --display: 'Big Shoulders Display', Impact, sans-serif;
+  --text: 'Funnel Sans', system-ui, sans-serif;
+  --lh-display: 0.94; /* cap height 0.80 × 1.18 */
+
+  /* shape */
+  --r-s: 12px;
+  --r-m: 24px;
+  --r-l: 40px;
+  --r-xl: 56px;
+  --rim: 3px;
+  --rim-l: 5px;
+  --extrude-s: 3px 4px 0 var(--ink);
+  --extrude-m: 6px 8px 0 var(--ink);
+  --extrude-l: 9px 12px 0 var(--ink);
+
+  /* motion */
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --out: cubic-bezier(.22, 1, .36, 1);
+  --hover: .55s cubic-bezier(.22, 1, .36, 1);
+  --frame: clamp(8px, 1.2vw, 16px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.display {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: var(--lh-display);
+  letter-spacing: 0;
+  margin: 0;
+}
+.label {
+  font: 700 13px/1 var(--text);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.lead { font: 500 clamp(20px, 1.8vw, 28px)/1.35 var(--text); margin: 0; }
+
+/* the whole site sits in an Ink frame, like Slush */
+.frame { padding: 0 var(--frame); }
+.panel {
+  background: var(--paper);
+  border-radius: var(--r-l);
+  position: relative;
+  overflow: hidden;
+}
+.section { margin-top: var(--frame); }
+.wrap { width: min(1280px, 100% - 64px); margin: 0 auto; }
+
+/* word reveal */
+.rv-line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.rv-word { display: inline-block; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
